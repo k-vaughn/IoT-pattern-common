@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatternDescription xmlns="http://iso-iec.example.org/30141-pattern"
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                    xsi:schemaLocation="http://iso-iec.example.org/30141-pattern ../../schemas/architecture-pattern.xsd">
+  <Identification>
+    <Name>IoT Reference Architecture</Name>
+    <PURL>https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0</PURL>
+    <Version>0.1.0</Version>
+  </Identification>
+  <Status>
+    <LastUpdated>2026-12-17</LastUpdated>
+    <Maturity>draft</Maturity>
+  </Status>
+  <Context>
+    <OriginatingDomain>Internet of Things</OriginatingDomain>
+    <GeneralPurpose>Y</GeneralPurpose>
+    <EntityOfInterest>IoT systems</EntityOfInterest>
+  </Context>
+  <Content>
+    <PatternType>Architecture Reference</PatternType>
+    <Description>
+      Stub IoT Reference Architecture used in the SC 41 pattern-registry prototype
+      to demonstrate concern-aligned relationships from domain architectures (e.g. ARC-IT).
+    </Description>
+    <Viewpoints>
+      <Viewpoint>
+        <Name>IoT RA Business Viewpoint</Name>
+        <Href>../iot-ra-business-viewpoint/viewpoint.xml</Href>
+      </Viewpoint>
+    </Viewpoints>
+    <Views>
+      <View>
+        <Name>IoT RA Business View (placeholder)</Name>
+        <Href>../iot-ra-business-viewpoint/viewpoint.xml</Href>
+        <GoverningViewpoint>
+          <Name>IoT RA Business Viewpoint</Name>
+          <Href>../iot-ra-business-viewpoint/viewpoint.xml</Href>
+        </GoverningViewpoint>
+      </View>
+    </Views>
+  </Content>
+</PatternDescription>

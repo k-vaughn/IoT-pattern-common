@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:vp="http://iso-iec.example.org/sc41-viewpoint"
+           targetNamespace="http://iso-iec.example.org/sc41-viewpoint"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="iso42010-common.xsd"/>
+
+  <xs:annotation>
+    <xs:documentation>
+      Architecture Viewpoint specification aligned with ISO/IEC/IEEE 42010:2022
+      clause 8 (Architecture viewpoints and model kinds).
+
+      A viewpoint specification shall include or reference:
+        - one or more concerns framed by this viewpoint;
+        - any stakeholder perspectives associated with this viewpoint;
+        - one or more architecture aspects refining those concerns;
+        - known typical stakeholders holding those concerns;
+        - a specification of each model kind and legend used;
+        - references to any sources.
+
+      It should also identify view methods used to create, interpret, or
+      analyze views governed by the viewpoint.
+    </xs:documentation>
+  </xs:annotation>
+
+  <xs:complexType name="ViewpointIdentificationType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="PURL" type="xs:anyURI"/>
+      <xs:element name="Version" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ViewpointType">
+    <xs:sequence>
+      <xs:element name="Identification" type="vp:ViewpointIdentificationType"/>
+      <xs:element name="Overview" type="xs:string" minOccurs="0"/>
+
+      <!-- 42010 shall: one or more concerns framed -->
+      <xs:element name="Concerns">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Concern" type="vp:ConcernType"
+                        minOccurs="1" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- 42010 shall: any perspectives associated -->
+      <xs:element name="Perspectives" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Perspective" type="vp:PerspectiveType"
+                        minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- 42010 shall: one or more aspects refining those concerns -->
+      <xs:element name="Aspects">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Aspect" type="vp:AspectType"
+                        minOccurs="1" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- 42010 shall: typical stakeholders holding framed concerns -->
+      <xs:element name="TypicalStakeholders">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Stakeholder" type="vp:StakeholderType"
+                        minOccurs="1" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- 42010 shall: each model kind used by this viewpoint -->
+      <xs:element name="ModelKinds">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ModelKind" type="vp:ModelKindType"
+                        minOccurs="1" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- 42010 shall: legends used (when applicable) -->
+      <xs:element name="Legends" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Legend" type="vp:LegendType"
+                        minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- 42010 shall: references to any sources -->
+      <xs:element name="Sources" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Source" type="vp:LabeledUriType"
+                        minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- 42010 should: view methods -->
+      <xs:element name="ViewMethods" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ViewMethod" type="vp:NamedDescriptionType"
+                        minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- Recommended viewpoint aids from 42010 -->
+      <xs:element name="CorrespondenceRules" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="CorrespondenceRule" type="vp:CorrespondenceRuleType"
+                        minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="Guidance" type="xs:string" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Methods, heuristics, metrics, patterns, design rules, guidelines,
+            best practices, or examples to aid view creation and synthesis.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Viewpoint" type="vp:ViewpointType"/>
+
+</xs:schema>

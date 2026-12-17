@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatternDescription xmlns="http://iso-iec.example.org/30141-pattern"
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                    xsi:schemaLocation="http://iso-iec.example.org/30141-pattern ../../schemas/architecture-pattern.xsd">
+  <Identification>
+    <Name>Sample Architecture Pattern</Name>
+    <PURL>https://w3id.org/sc41/pattern/sample-architecture-pattern/0.1.0</PURL>
+    <Version>0.1.0</Version>
+  </Identification>
+  <Status>
+    <LastUpdated>2026-12-16</LastUpdated>
+    <Maturity>pre-draft</Maturity>
+  </Status>
+  <Context>
+    <OriginatingDomain>Example domain</OriginatingDomain>
+    <GeneralPurpose>Y</GeneralPurpose>
+    <EntityOfInterest>Example system of interest</EntityOfInterest>
+  </Context>
+  <Content>
+    <PatternType>Architecture Reference</PatternType>
+    <Description>Replace this stub with your architecture pattern description.</Description>
+    <Provisions>
+      <Provision id="prov-001" kind="requirement">
+        <Statement>Authors shall supply a stable PURL and version tag before registration.</Statement>
+      </Provision>
+    </Provisions>
+    <Definitions>
+      <Definition id="def-pattern">
+        <Term>pattern</Term>
+        <DefinitionText>A reusable architecture description conforming to an SC 41 schema.</DefinitionText>
+      </Definition>
+    </Definitions>
+    <IndirectLink>https://example.org/pattern-landing</IndirectLink>
+  </Content>
+  <Stakeholders>
+    <Stakeholder id="st-author">
+      <Name>Pattern author</Name>
+      <Role>developer</Role>
+      <ConcernRef>cn-reuse</ConcernRef>
+    </Stakeholder>
+  </Stakeholders>
+  <Concerns>
+    <Concern id="cn-reuse">
+      <Name>Reusable documentation</Name>
+      <Description>Patterns should be discoverable and versioned independently.</Description>
+      <StakeholderRef>st-author</StakeholderRef>
+    </Concern>
+  </Concerns>
+</PatternDescription>

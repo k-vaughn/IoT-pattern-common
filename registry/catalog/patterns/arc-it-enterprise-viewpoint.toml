@@ -1,0 +1,39 @@
+id = "arc-it-enterprise-viewpoint"
+kind = "pattern"
+pattern_type = "Viewpoint"
+name = "ARC-IT Enterprise Viewpoint"
+purl = "https://www.arc-it.net/id/arc-it/enterprise-viewpoint/9.4"
+purl_engine = "publisher"
+version = "9.4"
+git_tag = "v9.4"
+maturity = "approved"
+last_updated = 2026-10-15
+originating_domain = "Intelligent Transportation Systems"
+general_purpose = "N"
+entity_of_interest = "Cooperative and Intelligent Transportation Systems"
+description = """
+ARC-IT Enterprise Viewpoint. Aligns with the IoT RA Business Viewpoint for
+overlapping concerns; uses ARC-IT naming and presentation and addresses
+additional ITS-specific concerns.
+"""
+content_ref = "viewpoints/enterprise.xml"
+repository = "https://github.com/example/IoT-pattern-arc-it"
+homepage = "https://www.arc-it.net/"
+keywords = ["ITS", "ARC-IT", "enterprise", "viewpoint"]
+
+[[conforms_to]]
+purl = "https://w3id.org/sc41/schema/viewpoint/0.1.0"
+href = "schemas/viewpoint.xsd"
+
+[[related]]
+purl = "https://purl.org/sc41/pattern/iot-ra-business-viewpoint/1.0.0"
+relationship = "aligns-with"
+note = "Concern-aligned with IoT RA Business Viewpoint; not a straight structural extension."
+
+[[related]]
+purl = "https://www.arc-it.net/id/arc-it/9.4"
+relationship = "viewpoint-of"
+
+[approval]
+status = "registered"
+body = "SDO"

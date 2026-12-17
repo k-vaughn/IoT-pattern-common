@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Chameleon module: no targetNamespace.
+  Shared ISO/IEC/IEEE 42010:2022 building blocks for Viewpoint and View schemas.
+  Including schemas absorb these types into their own namespace.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:documentation>
+      Building blocks aligned with ISO/IEC/IEEE 42010:2022 conceptual model:
+      stakeholder, concern, stakeholder perspective, architecture aspect,
+      model kind, legend, correspondence, view method, source, and rationale.
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- ========== Identification helpers ========== -->
+
+  <xs:complexType name="LabeledUriType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="Href" type="xs:anyURI"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="NamedDescriptionType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="optional"/>
+  </xs:complexType>
+
+  <!-- ========== SMART Level 3 hooks ========== -->
+
+  <xs:simpleType name="ProvisionKind">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="requirement"/>
+      <xs:enumeration value="recommendation"/>
+      <xs:enumeration value="permission"/>
+      <xs:enumeration value="possibility"/>
+      <xs:enumeration value="capability"/>
+      <xs:enumeration value="external-constraint"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="ProvisionType">
+    <xs:annotation>
+      <xs:documentation>
+        SMART Level 3 addressable provision (requirement, recommendation, etc.).
+        Maps toward NISO STS req / recommendation structures.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Statement" type="xs:string"/>
+      <xs:element name="Note" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="kind" type="ProvisionKind" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="DefinitionType">
+    <xs:annotation>
+      <xs:documentation>
+        SMART Level 3 addressable definition (TBX-friendly term + definition).
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Term" type="xs:string"/>
+      <xs:element name="DefinitionText" type="xs:string"/>
+      <xs:element name="Source" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- ========== Stakeholders & concerns ========== -->
+
+  <xs:complexType name="StakeholderType">
+    <xs:annotation>
+      <xs:documentation>
+        ISO/IEC/IEEE 42010: role, position, individual, organization, or class
+        thereof having an interest, right, share, or claim in an entity or its
+        architecture. Typical categories include users, operators, acquirers,
+        owners, suppliers, developers, builders, and maintainers.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Role" type="xs:string" minOccurs="0"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="ConcernRef" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>
+            Optional association to named concerns held by this stakeholder.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ConcernType">
+    <xs:annotation>
+      <xs:documentation>
+        ISO/IEC/IEEE 42010: matter of relevance or importance regarding an
+        entity of interest to a stakeholder. Common concerns include purpose,
+        suitability, feasibility, risk/impact, maintainability, and evolvability.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="StakeholderRef" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>
+            Stakeholders holding this concern (by name or id).
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="PerspectiveType">
+    <xs:annotation>
+      <xs:documentation>
+        ISO/IEC/IEEE 42010: stakeholder perspective — a way of thinking about
+        an entity of interest, especially as it relates to concerns.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="ConcernRef" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="AspectType">
+    <xs:annotation>
+      <xs:documentation>
+        ISO/IEC/IEEE 42010: architecture aspect — part of an entity's character
+        or nature reflected in architecture views (e.g. functional, structural,
+        informational, security, location).
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="ConcernRef" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- ========== Model kinds, legends, methods ========== -->
+
+  <xs:complexType name="ModelKindType">
+    <xs:annotation>
+      <xs:documentation>
+        ISO/IEC/IEEE 42010 model-kind specification shall include or reference:
+        (a) one or more concerns, perspectives and aspects;
+        (b) language, notation, convention, or modelling technique;
+        (c) any view methods for view components of this kind;
+        (d) any sources.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="ConcernRef" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="PerspectiveRef" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="AspectRef" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="LanguageOrNotation" type="xs:string" minOccurs="0"/>
+      <xs:element name="Conventions" type="xs:string" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Languages, notations, modelling techniques, analytical methods,
+            and/or other operations useful on models of this kind.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="MetamodelRef" type="xs:anyURI" minOccurs="0"/>
+      <xs:element name="ViewMethod" type="NamedDescriptionType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Source" type="LabeledUriType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="LegendType">
+    <xs:annotation>
+      <xs:documentation>
+        ISO/IEC/IEEE 42010: a legend denotes a category of explanations or
+        interpretations used with a viewpoint.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="Conventions" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- ========== Correspondences & rationale ========== -->
+
+  <xs:complexType name="CorrespondenceType">
+    <xs:annotation>
+      <xs:documentation>
+        ISO/IEC/IEEE 42010: identified relationship between two or more
+        architecture description elements (e.g. equivalence, composition,
+        refinement, consistency, traceability, dependency, constraint,
+        satisfaction, obligation).
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="Relationship" type="xs:string"/>
+      <xs:element name="From" type="xs:string" maxOccurs="unbounded"/>
+      <xs:element name="To" type="xs:string" maxOccurs="unbounded"/>
+      <xs:element name="RuleRef" type="xs:string" minOccurs="0"/>
+      <xs:element name="Note" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="CorrespondenceRuleType">
+    <xs:annotation>
+      <xs:documentation>
+        Rule governing correspondences used to check completeness or
+        consistency within or between views.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Description" type="xs:string"/>
+      <xs:element name="Method" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ArchitectureRationaleType">
+    <xs:annotation>
+      <xs:documentation>
+        Explanation, justification, or reasoning about architecture decisions
+        and alternatives considered.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Decision" type="xs:string"/>
+      <xs:element name="Rationale" type="xs:string"/>
+      <xs:element name="Alternatives" type="xs:string" minOccurs="0"/>
+      <xs:element name="ConcernRef" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Affects" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="KnownIssueType">
+    <xs:sequence>
+      <xs:element name="Description" type="xs:string"/>
+      <xs:element name="Severity" type="xs:string" minOccurs="0"/>
+      <xs:element name="Status" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="optional"/>
+  </xs:complexType>
+
+</xs:schema>

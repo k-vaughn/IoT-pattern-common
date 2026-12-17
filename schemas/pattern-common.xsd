@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Chameleon module: no targetNamespace.
+  Including schemas absorb these types into their own namespace.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:documentation>
+      Shared vocabulary for SC 41 pattern collections.
+      Pattern-type schemas include this module and may extend Content
+      (via ContentBaseType) with type-specific alternatives to IndirectLink.
+      RelatedPattern links support systems-engineering traversal between
+      pattern types (e.g. use case → construction pattern).
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- ========== Simple types ========== -->
+
+  <xs:simpleType name="MaturityCode">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="pre-draft"/>
+      <xs:enumeration value="draft"/>
+      <xs:enumeration value="final-draft"/>
+      <xs:enumeration value="approved"/>
+      <xs:enumeration value="deprecated"/>
+      <xs:enumeration value="unspecified"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="YesNo">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="Y"/>
+      <xs:enumeration value="N"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ========== Identification ========== -->
+
+  <xs:complexType name="IdentificationType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="PURL" type="xs:anyURI"/>
+      <xs:element name="Version" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ========== Status ========== -->
+
+  <xs:complexType name="StatusType">
+    <xs:sequence>
+      <xs:element name="LastUpdated" type="xs:date"/>
+      <xs:element name="Maturity" type="MaturityCode"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ========== Context ========== -->
+
+  <xs:complexType name="ContextType">
+    <xs:sequence>
+      <xs:element name="OriginatingDomain" type="xs:string"/>
+      <xs:element name="GeneralPurpose" type="YesNo"/>
+      <xs:element name="EntityOfInterest" type="xs:string" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Optional ISO/IEC/IEEE 42010 entity of interest whose architecture
+            is expressed (system, enterprise, product line, service, etc.).
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Environment" type="xs:string" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Optional description of the entity's environment (developmental,
+            operational, technical, regulatory, and other influences).
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ========== Content ========== -->
+  <!--
+    ContentBaseType holds the fields shared by all pattern types.
+    ContentType adds the default IndirectLink.
+    Pattern-type schemas may derive from ContentBaseType and offer a
+    choice between IndirectLink and richer, type-specific link sets.
+  -->
+
+  <!-- Markdown narrative stored as text; Pages generators render to HTML -->
+  <xs:simpleType name="MarkdownString">
+    <xs:annotation>
+      <xs:documentation>
+        Common Content Description (and similar narrative fields) carry Markdown.
+        The XML stores the Markdown source (SMART Level 2 document content);
+        human-readable Pages sites render it to HTML structure (headings, lists, etc.).
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:complexType name="ContentBaseType">
+    <xs:sequence>
+      <xs:element name="PatternType" type="xs:string"/>
+      <xs:element name="Description" type="MarkdownString"/>
+      <!-- SMART Level 3 optional addressable units within narrative content -->
+      <xs:element name="Provisions" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Provision" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Statement" type="xs:string"/>
+                  <xs:element name="Note" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:ID" use="required"/>
+                <xs:attribute name="kind" type="xs:token" use="required"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Definitions" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Definition" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Term" type="xs:string"/>
+                  <xs:element name="DefinitionText" type="xs:string"/>
+                  <xs:element name="Source" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:ID" use="required"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ContentType">
+    <xs:complexContent>
+      <xs:extension base="ContentBaseType">
+        <xs:sequence>
+          <xs:element name="IndirectLink" type="xs:anyURI" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <!-- ========== Cross-pattern links & extensions ========== -->
+
+  <xs:complexType name="RelatedPatternType">
+    <xs:sequence>
+      <xs:element name="TargetId" type="xs:string"/>
+      <xs:element name="TargetType" type="xs:string" minOccurs="0"/>
+      <xs:element name="Relationship" type="xs:string"/>
+      <xs:element name="Note" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RelatedPatternsType">
+    <xs:sequence>
+      <xs:element name="RelatedPattern" type="RelatedPatternType"
+                  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ExtensionContainerType">
+    <xs:sequence>
+      <xs:any namespace="##other" processContents="lax"
+              minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ========== Common pattern document shape ========== -->
+
+  <xs:complexType name="CommonPatternType">
+    <xs:sequence>
+      <xs:element name="Identification" type="IdentificationType"/>
+      <xs:element name="Status" type="StatusType"/>
+      <xs:element name="Context" type="ContextType"/>
+      <xs:element name="Content" type="ContentType"/>
+      <xs:element name="RelatedPatterns" type="RelatedPatternsType" minOccurs="0"/>
+      <xs:element name="Extensions" type="ExtensionContainerType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

@@ -1,0 +1,31 @@
+id = "schema-view"
+kind = "schema"
+pattern_type = "Schema"
+name = "Architecture View Schema"
+purl = "https://w3id.org/sc41/schema/view/0.1.0"
+purl_engine = "w3id"
+version = "0.1.0"
+git_tag = "v0.1.0"
+maturity = "draft"
+last_updated = 2026-12-16
+originating_domain = "Systems and software architecture description"
+general_purpose = "Y"
+description = """
+ISO/IEC/IEEE 42010 architecture view schema with governing viewpoint
+and addressable view components.
+"""
+content_ref = "schemas/view.xsd"
+homepage = "https://github.com/example/IoT-pattern-common"
+keywords = ["schema", "view", "42010", "SC41"]
+
+[[related]]
+purl = "https://w3id.org/sc41/schema/pattern-common/0.1.0"
+relationship = "extends-schema"
+
+[[related]]
+purl = "https://w3id.org/sc41/schema/iso42010-common/0.1.0"
+relationship = "extends-schema"
+
+[approval]
+status = "registered"
+body = "IEC"

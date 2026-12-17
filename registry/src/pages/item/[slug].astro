@@ -1,0 +1,135 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  allEntries,
+  findByIdVersion,
+  findByPurl,
+  itemVersionPath,
+} from "../../lib/catalog";
+
+export function getStaticPaths() {
+  const paths = [];
+  const seen = new Set();
+  for (const e of allEntries()) {
+    paths.push({ params: { slug: `${e.id}@${e.version}` } });
+    if (!seen.has(e.id)) {
+      seen.add(e.id);
+      paths.push({ params: { slug: e.id } });
+    }
+  }
+  return paths;
+}
+
+const slug = Astro.params.slug || "";
+const at = slug.lastIndexOf("@");
+const hasVersion = at > 0;
+const id = hasVersion ? slug.slice(0, at) : slug;
+const version = hasVersion ? slug.slice(at + 1) : undefined;
+const entry = findByIdVersion(id, version);
+const base = import.meta.env.BASE_URL;
+if (!entry) throw new Error(`Unknown item ${slug}`);
+
+const versions = allEntries().filter((e) => e.id === id);
+const conforms = (entry.conforms_to || []).map((c) => ({
+  ...c,
+  local: c.purl ? findByPurl(c.purl) : undefined,
+}));
+const related = (entry.related || []).map((c) => ({
+  ...c,
+  local: findByPurl(c.purl),
+}));
+const specializes = (entry.specializes || []).map((c) => ({
+  ...c,
+  relationship: "specializes",
+  local: findByPurl(c.purl),
+}));
+const relatedAll = [...related, ...specializes];
+---
+<Base title={`${entry.name} · Registry`}>
+  <div class="wrap">
+    <h1 class="page-title">{entry.name}</h1>
+    {hasVersion && <p class="muted">Pinned catalog version {entry.version}</p>}
+    <div class="chips" style="margin-bottom:1rem;">
+      <span class="chip">{entry.kind}</span>
+      {entry.pattern_type && <span class="chip">{entry.pattern_type}</span>}
+      {entry.maturity && <span class="chip">{entry.maturity}</span>}
+      {entry.approval?.body && <span class="chip">{entry.approval.body}</span>}
+      {entry.purl_engine && <span class="chip">PURL: {entry.purl_engine}</span>}
+    </div>
+    <div class="panel">
+      <dl class="kv">
+        <dt>Registry alias</dt>
+        <dd>
+          <a href={`${base}item/${entry.id}/`}>/item/{entry.id}/</a>
+          ·
+          <a href={itemVersionPath(entry, base)}>/item/{entry.id}@{entry.version}/</a>
+        </dd>
+        <dt>Canonical PURL</dt>
+        <dd><a href={entry.purl}>{entry.purl}</a></dd>
+        <dt>Version</dt>
+        <dd>{entry.version}{entry.git_tag ? ` (${entry.git_tag})` : ""}</dd>
+        <dt>Domain</dt>
+        <dd>{entry.originating_domain || "—"}</dd>
+        <dt>Content</dt>
+        <dd>{entry.content_ref || entry.content_url || "—"}</dd>
+        <dt>Homepage</dt>
+        <dd>{entry.homepage ? <a href={entry.homepage}>{entry.homepage}</a> : "—"}</dd>
+        <dt>Pages (human view)</dt>
+        <dd>{entry.pages_url ? <a href={entry.pages_url}>{entry.pages_url}</a> : "—"}</dd>
+        <dt>Repository</dt>
+        <dd>{entry.repository ? <a href={entry.repository}>{entry.repository}</a> : "—"}</dd>
+      </dl>
+    </div>
+    {entry.description && (
+      <div class="panel">
+        <h2>Description</h2>
+        <pre style="white-space:pre-wrap;font-family:inherit;margin:0;">{entry.description}</pre>
+      </div>
+    )}
+    {(conforms.length > 0 || relatedAll.length > 0) && (
+      <div class="panel">
+        <h2>Lineage &amp; relationships</h2>
+        {conforms.length > 0 && (
+          <>
+            <h3>Conforms to</h3>
+            <ul>
+              {conforms.map((c) => (
+                <li>
+                  <a href={c.local ? `${base}item/${c.local.id}/` : c.purl}>{c.purl}</a>
+                  {c.local ? " (in registry)" : " (external)"}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {relatedAll.length > 0 && (
+          <>
+            <h3>Related</h3>
+            <ul>
+              {relatedAll.map((c) => (
+                <li>
+                  <span class="chip">{c.relationship}</span>{" "}
+                  <a href={c.local ? `${base}item/${c.local.id}/` : c.purl}>{c.purl}</a>
+                  {c.local ? " (in registry)" : " (external)"}
+                  {c.note && <p class="muted">{c.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    )}
+    {versions.length > 1 && (
+      <div class="panel">
+        <h2>Versions in catalog</h2>
+        <ul>
+          {versions.map((v) => (
+            <li>
+              <a href={itemVersionPath(v, base)}>{v.version}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</Base>

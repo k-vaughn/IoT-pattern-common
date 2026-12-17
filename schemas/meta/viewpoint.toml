@@ -1,0 +1,31 @@
+id = "schema-viewpoint"
+kind = "schema"
+pattern_type = "Schema"
+name = "Architecture Viewpoint Schema"
+purl = "https://w3id.org/sc41/schema/viewpoint/0.1.0"
+purl_engine = "w3id"
+version = "0.1.0"
+git_tag = "v0.1.0"
+maturity = "draft"
+last_updated = 2026-12-16
+originating_domain = "Systems and software architecture description"
+general_purpose = "Y"
+description = """
+ISO/IEC/IEEE 42010 architecture viewpoint specification schema.
+Specializes pattern-common and iso42010-common building blocks.
+"""
+content_ref = "schemas/viewpoint.xsd"
+homepage = "https://github.com/example/IoT-pattern-common"
+keywords = ["schema", "viewpoint", "42010", "SC41"]
+
+[[related]]
+purl = "https://w3id.org/sc41/schema/pattern-common/0.1.0"
+relationship = "extends-schema"
+
+[[related]]
+purl = "https://w3id.org/sc41/schema/iso42010-common/0.1.0"
+relationship = "extends-schema"
+
+[approval]
+status = "registered"
+body = "IEC"

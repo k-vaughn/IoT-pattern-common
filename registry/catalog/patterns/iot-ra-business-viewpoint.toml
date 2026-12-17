@@ -1,0 +1,35 @@
+id = "iot-ra-business-viewpoint"
+kind = "pattern"
+pattern_type = "Viewpoint"
+name = "IoT RA Business Viewpoint"
+purl = "https://purl.org/sc41/pattern/iot-ra-business-viewpoint/1.0.0"
+purl_engine = "purl.org"
+version = "1.0.0"
+git_tag = "v1.0.0"
+maturity = "draft"
+last_updated = 2026-12-17
+originating_domain = "Internet of Things"
+general_purpose = "Y"
+entity_of_interest = "IoT systems and business ecosystems"
+description = """
+Business / enterprise viewpoint of the IoT Reference Architecture.
+Domain viewpoints such as ARC-IT Enterprise Viewpoint may align with this
+viewpoint without being structural specializations of it.
+"""
+content_ref = "samples/iot-ra-business-viewpoint/viewpoint.xml"
+repository = "https://github.com/example/IoT-pattern-common"
+pages_url = "https://example.github.io/IoT-pattern-common/samples/iot-ra-business-viewpoint/"
+homepage = "https://github.com/example/IoT-pattern-common"
+keywords = ["IoT", "viewpoint", "business", "IoT-RA", "42010"]
+
+[[conforms_to]]
+purl = "https://w3id.org/sc41/schema/viewpoint/0.1.0"
+href = "schemas/viewpoint.xsd"
+
+[[related]]
+purl = "https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0"
+relationship = "viewpoint-of"
+
+[approval]
+status = "registered"
+body = "IEC"

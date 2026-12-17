@@ -1,0 +1,23 @@
+id = "schema-pattern-common"
+kind = "schema"
+pattern_type = "Schema"
+name = "SC 41 Pattern Common Schema"
+purl = "https://w3id.org/sc41/schema/pattern-common/0.1.0"
+purl_engine = "w3id"
+version = "0.1.0"
+git_tag = "v0.1.0"
+maturity = "draft"
+last_updated = 2026-12-16
+originating_domain = "IoT / SC 41 patterns"
+general_purpose = "Y"
+description = """
+Chameleon common vocabulary for SC 41 pattern collections:
+Identification, Status, Context, and ContentBaseType extension hook.
+"""
+content_ref = "schemas/pattern-common.xsd"
+homepage = "https://github.com/example/IoT-pattern-common"
+keywords = ["schema", "common", "SC41", "SMART"]
+
+[approval]
+status = "registered"
+body = "IEC"

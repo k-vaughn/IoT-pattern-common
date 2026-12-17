@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:vw="http://iso-iec.example.org/sc41-view"
+           targetNamespace="http://iso-iec.example.org/sc41-view"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="iso42010-common.xsd"/>
+
+  <xs:annotation>
+    <xs:documentation>
+      Architecture View vocabulary aligned with ISO/IEC/IEEE 42010:2022.
+
+      An architecture view:
+        - is governed by exactly one architecture viewpoint;
+        - adheres to the conventions of that governing viewpoint;
+        - includes identifying and supplementary information;
+        - includes one or more view components (models) that address the
+          concerns framed by the governing viewpoint;
+        - may record known issues with respect to its governing viewpoint;
+        - may record correspondences involving elements of the view.
+
+      Each view component identifies its governing model kind and may be
+      shared across more than one view.
+    </xs:documentation>
+  </xs:annotation>
+
+  <xs:complexType name="ViewIdentificationType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="PURL" type="xs:anyURI"/>
+      <xs:element name="Version" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GoverningViewpointType">
+    <xs:annotation>
+      <xs:documentation>
+        Reference to the architecture viewpoint that governs this view.
+        The referenced resource should conform to viewpoint.xsd.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="Href" type="xs:anyURI"/>
+    </xs:sequence>
+    <xs:attribute name="schema"
+                  type="xs:anyURI"
+                  fixed="http://iso-iec.example.org/sc41-viewpoint"/>
+  </xs:complexType>
+
+  <xs:complexType name="ViewComponentType">
+    <xs:annotation>
+      <xs:documentation>
+        ISO/IEC/IEEE 42010: separable portion of one or more architecture
+        views governed by an applicable model kind (or legend). Formerly
+        called an architecture model in the 2011 edition.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Version" type="xs:string" minOccurs="0"/>
+      <xs:element name="ModelKindRef" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>
+            Name or identifier of the governing model kind from the
+            governing viewpoint specification.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:choice>
+        <xs:element name="Content" type="xs:string"/>
+        <xs:element name="Href" type="xs:anyURI"/>
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ViewType">
+    <xs:sequence>
+      <xs:element name="Identification" type="vw:ViewIdentificationType"/>
+      <xs:element name="Overview" type="xs:string" minOccurs="0"/>
+      <xs:element name="SupplementaryInfo" type="xs:string" minOccurs="0"/>
+
+      <!-- 42010: identification of governing viewpoint -->
+      <xs:element name="GoverningViewpoint" type="vw:GoverningViewpointType"/>
+
+      <!-- 42010: one or more view components / models -->
+      <xs:element name="ViewComponents">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ViewComponent" type="vw:ViewComponentType"
+                        minOccurs="1" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- 42010: record of known issues wrt governing viewpoint -->
+      <xs:element name="KnownIssues" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="KnownIssue" type="vw:KnownIssueType"
+                        minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="Correspondences" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Correspondence" type="vw:CorrespondenceType"
+                        minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="View" type="vw:ViewType"/>
+
+</xs:schema>

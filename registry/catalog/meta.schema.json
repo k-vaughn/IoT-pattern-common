@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/sc41/catalog-meta.schema.json",
+  "title": "SC41 registry catalog entry",
+  "type": "object",
+  "required": ["id", "kind", "name", "purl", "version"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "enum": ["pattern", "schema"] },
+    "pattern_type": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "purl": { "type": "string", "format": "uri" },
+    "purl_engine": {
+      "type": "string",
+      "enum": ["iec", "purl.org", "w3id", "doi", "publisher", "other"]
+    },
+    "version": { "type": "string" },
+    "git_tag": { "type": "string" },
+    "maturity": { "type": "string" },
+    "last_updated": {},
+    "originating_domain": { "type": "string" },
+    "general_purpose": { "type": "string", "enum": ["Y", "N"] },
+    "entity_of_interest": { "type": "string" },
+    "description": { "type": "string" },
+    "content_ref": { "type": "string" },
+    "content_url": { "type": "string" },
+    "homepage": { "type": "string" },
+    "pages_url": { "type": "string" },
+    "repository": { "type": "string" },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "conforms_to": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "purl": { "type": "string" },
+          "href": { "type": "string" }
+        }
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "purl": { "type": "string" },
+          "relationship": {
+            "type": "string",
+            "description": "e.g. aligns-with, extends-schema, based-on, specializes, viewpoint-of, includes-viewpoint"
+          },
+          "note": { "type": "string" }
+        },
+        "required": ["purl", "relationship"]
+      }
+    },
+    "specializes": {
+      "type": "array",
+      "description": "Deprecated shorthand; prefer related with relationship=extends-schema or specializes",
+      "items": {
+        "type": "object",
+        "properties": {
+          "purl": { "type": "string" }
+        },
+        "required": ["purl"]
+      }
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["proposed", "registered", "deprecated"]
+        },
+        "body": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

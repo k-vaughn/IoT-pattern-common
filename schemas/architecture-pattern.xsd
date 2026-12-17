@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pat="http://iso-iec.example.org/30141-pattern"
+           targetNamespace="http://iso-iec.example.org/30141-pattern"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="pattern-common.xsd"/>
+  <xs:include schemaLocation="iso42010-common.xsd"/>
+
+  <xs:annotation>
+    <xs:documentation>
+      Architecture pattern schema (formerly pattern-template_minimum_stage1v4).
+      Stage 1 minimum pattern template vocabulary supporting IEC 30141,
+      aligned with ISO/IEC/IEEE 42010:2022 architecture-description concepts.
+
+      Extends the common pattern structure (Identification, Status, Context,
+      Content). Content may use the common IndirectLink, or replace it with
+      Viewpoints and Views links that resolve to documents conforming to
+      viewpoint.xsd and view.xsd respectively.
+
+      Optional AD-level sections (Stakeholders, Concerns, Perspectives,
+      Aspects, Correspondences, ArchitectureRationales, KnownInconsistencies)
+      support treating an architecture pattern as a 42010 architecture
+      description (or reference architecture) when those contents are
+      recorded in the pattern itself rather than only in linked resources.
+
+      Reference: https://std.iec.ch/iec30141
+      Reference: ISO/IEC/IEEE 42010:2022
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- ========== Links to Viewpoint / View resources ========== -->
+
+  <xs:complexType name="ViewpointLinkType">
+    <xs:annotation>
+      <xs:documentation>
+        Link to an architecture viewpoint specification conforming to
+        viewpoint.xsd (ISO/IEC/IEEE 42010 viewpoint content).
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="Href" type="xs:anyURI"/>
+    </xs:sequence>
+    <xs:attribute name="schema"
+                  type="xs:anyURI"
+                  fixed="http://iso-iec.example.org/sc41-viewpoint"/>
+  </xs:complexType>
+
+  <xs:complexType name="ViewLinkType">
+    <xs:annotation>
+      <xs:documentation>
+        Link to an architecture view conforming to view.xsd. Per 42010,
+        each view is governed by exactly one viewpoint; GoverningViewpoint
+        records that relationship at the pattern level for navigation even
+        when the linked View document also declares it.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="Href" type="xs:anyURI"/>
+      <xs:element name="GoverningViewpoint" type="pat:ViewpointLinkType"/>
+    </xs:sequence>
+    <xs:attribute name="schema"
+                  type="xs:anyURI"
+                  fixed="http://iso-iec.example.org/sc41-view"/>
+  </xs:complexType>
+
+  <xs:complexType name="ViewpointLinksType">
+    <xs:sequence>
+      <xs:element name="Viewpoint" type="pat:ViewpointLinkType"
+                  minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ViewLinksType">
+    <xs:sequence>
+      <xs:element name="View" type="pat:ViewLinkType"
+                  minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!--
+    Architecture Content: same PatternType + Description as common Content,
+    with a choice to keep IndirectLink or replace it with Viewpoints + Views.
+  -->
+  <xs:complexType name="ArchitectureContentType">
+    <xs:complexContent>
+      <xs:extension base="pat:ContentBaseType">
+        <xs:choice minOccurs="0">
+          <xs:element name="IndirectLink" type="xs:anyURI"/>
+          <xs:sequence>
+            <xs:element name="Viewpoints" type="pat:ViewpointLinksType"/>
+            <xs:element name="Views" type="pat:ViewLinksType"/>
+          </xs:sequence>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <!-- ========== Optional 42010 AD-level collections ========== -->
+
+  <xs:complexType name="StakeholdersType">
+    <xs:sequence>
+      <xs:element name="Stakeholder" type="pat:StakeholderType"
+                  minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ConcernsType">
+    <xs:sequence>
+      <xs:element name="Concern" type="pat:ConcernType"
+                  minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PerspectivesType">
+    <xs:sequence>
+      <xs:element name="Perspective" type="pat:PerspectiveType"
+                  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AspectsType">
+    <xs:sequence>
+      <xs:element name="Aspect" type="pat:AspectType"
+                  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CorrespondencesType">
+    <xs:sequence>
+      <xs:element name="Correspondence" type="pat:CorrespondenceType"
+                  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ArchitectureRationalesType">
+    <xs:sequence>
+      <xs:element name="ArchitectureRationale" type="pat:ArchitectureRationaleType"
+                  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="KnownInconsistenciesType">
+    <xs:sequence>
+      <xs:element name="KnownIssue" type="pat:KnownIssueType"
+                  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Root: common sections + architecture Content + optional 42010 AD content -->
+  <xs:element name="PatternDescription">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Identification" type="pat:IdentificationType"/>
+        <xs:element name="Status" type="pat:StatusType"/>
+        <xs:element name="Context" type="pat:ContextType"/>
+        <xs:element name="Content" type="pat:ArchitectureContentType"/>
+
+        <!-- ISO/IEC/IEEE 42010 AD contents (optional at pattern level) -->
+        <xs:element name="Stakeholders" type="pat:StakeholdersType" minOccurs="0"/>
+        <xs:element name="Concerns" type="pat:ConcernsType" minOccurs="0"/>
+        <xs:element name="Perspectives" type="pat:PerspectivesType" minOccurs="0"/>
+        <xs:element name="Aspects" type="pat:AspectsType" minOccurs="0"/>
+        <xs:element name="Correspondences" type="pat:CorrespondencesType" minOccurs="0"/>
+        <xs:element name="ArchitectureRationales" type="pat:ArchitectureRationalesType" minOccurs="0"/>
+        <xs:element name="KnownInconsistencies" type="pat:KnownInconsistenciesType" minOccurs="0"/>
+
+        <xs:element name="RelatedPatterns" type="pat:RelatedPatternsType" minOccurs="0"/>
+        <xs:element name="Extensions" type="pat:ExtensionContainerType" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

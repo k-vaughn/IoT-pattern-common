@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+const { title = "SC 41 Pattern Registry" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href={base}>SC 41 Pattern Registry</a>
+        <nav class="nav-links">
+          <a href={`${base}browse/`}>Browse</a>
+          <a href={`${base}schemas/`}>Schemas</a>
+          <a href={`${base}register/`}>Register</a>
+          <a href={`${base}smart/`}>SMART</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="wrap">
+        Catalog-driven static site · publisher-owned PURLs · IEC-migratable
+      </div>
+    </footer>
+  </body>
+</html>

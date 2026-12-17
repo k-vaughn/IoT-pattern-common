@@ -1,0 +1,117 @@
+---
+import Base from "../layouts/Base.astro";
+import { allEntries } from "../lib/catalog";
+const base = import.meta.env.BASE_URL;
+const entries = allEntries().map((e) => ({
+  id: e.id,
+  version: e.version,
+  name: e.name,
+  kind: e.kind,
+  pattern_type: e.pattern_type || "",
+  description: e.description || "",
+  maturity: e.maturity || "",
+  approval_body: e.approval?.body || "",
+  originating_domain: e.originating_domain || "",
+  keywords: (e.keywords || []).join(" "),
+  purl: e.purl,
+  conforms: (e.conforms_to || []).map((c) => c.purl || "").join(" "),
+  related: (e.related || [])
+    .map((c) => `${c.relationship || ""} ${c.purl}`)
+    .join(" "),
+  specializes: (e.specializes || []).map((c) => c.purl).join(" "),
+}));
+---
+<Base title="Browse · Pattern Registry">
+  <div class="wrap">
+    <h1 class="page-title">Browse &amp; search</h1>
+    <p class="muted">Filter by text, kind, domain, maturity, or approval body.</p>
+    <div class="panel">
+      <div class="filters">
+        <div>
+          <label for="q">Search</label>
+          <input id="q" type="search" placeholder="Name, keyword, domain, PURL…" />
+        </div>
+        <div>
+          <label for="kind">Kind</label>
+          <select id="kind">
+            <option value="">All</option>
+            <option value="pattern">Pattern</option>
+            <option value="schema">Schema</option>
+          </select>
+        </div>
+        <div>
+          <label for="body">Approval body</label>
+          <select id="body">
+            <option value="">All</option>
+            <option value="IEC">IEC</option>
+            <option value="ISO">ISO</option>
+            <option value="SDO">SDO</option>
+            <option value="private">private</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="grid" id="results"></div>
+  </div>
+  <script id="catalog-data" type="application/json" set:html={JSON.stringify(entries)} />
+</Base>
+
+<script define:vars={{ base }}>
+  const entries = JSON.parse(document.getElementById("catalog-data").textContent);
+  const qEl = document.getElementById("q");
+  const kindEl = document.getElementById("kind");
+  const bodyEl = document.getElementById("body");
+  const results = document.getElementById("results");
+
+  function haystack(e) {
+    return [
+      e.name,
+      e.description,
+      e.originating_domain,
+      e.pattern_type,
+      e.keywords,
+      e.purl,
+      e.maturity,
+      e.approval_body,
+      e.conforms,
+      e.related,
+      e.specializes,
+      e.id,
+    ]
+      .join("\n")
+      .toLowerCase();
+  }
+
+  function render(list) {
+    results.innerHTML = list
+      .map((e) => {
+        const href = `${base}item/${e.id}/`;
+        const desc = (e.description || "").split("\n")[0] || "";
+        return `<a class="card" href="${href}">
+          <div class="chips">
+            <span class="chip">${e.kind}</span>
+            ${e.pattern_type ? `<span class="chip">${e.pattern_type}</span>` : ""}
+            ${e.maturity ? `<span class="chip">${e.maturity}</span>` : ""}
+            ${e.approval_body ? `<span class="chip">${e.approval_body}</span>` : ""}
+          </div>
+          <h2>${e.name}</h2>
+          <p>${desc}</p>
+        </a>`;
+      })
+      .join("");
+  }
+
+  function run() {
+    const q = qEl.value.trim().toLowerCase();
+    let list = entries;
+    if (q) list = list.filter((e) => haystack(e).includes(q));
+    if (kindEl.value) list = list.filter((e) => e.kind === kindEl.value);
+    if (bodyEl.value) list = list.filter((e) => e.approval_body === bodyEl.value);
+    render(list);
+  }
+
+  qEl.addEventListener("input", run);
+  kindEl.addEventListener("change", run);
+  bodyEl.addEventListener("change", run);
+  run();
+</script>

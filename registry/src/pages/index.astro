@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import { patterns, schemas, itemPath } from "../lib/catalog";
+const base = import.meta.env.BASE_URL;
+const featured = patterns();
+const schemaCount = schemas().length;
+---
+<Base title="SC 41 Pattern Registry">
+  <section class="wrap hero">
+    <h1>Find approved IoT architecture patterns</h1>
+    <p>
+      A catalog of registered patterns and schemas. Pattern bodies stay in their
+      own repositories (ISO, IEC, SDO, or private). This registry indexes metadata
+      and publisher-owned PURLs so you can search, follow lineage, and open
+      human-readable Pages views.
+    </p>
+    <p class="muted">{featured.length} patterns · {schemaCount} schemas</p>
+  </section>
+  <section class="wrap grid">
+    {featured.map((p) => (
+      <a class="card" href={itemPath(p, base)}>
+        <div class="chips">
+          <span class="chip">{p.pattern_type || p.kind}</span>
+          {p.maturity && <span class="chip">{p.maturity}</span>}
+          {p.approval?.body && <span class="chip">{p.approval.body}</span>}
+        </div>
+        <h2>{p.name}</h2>
+        <p>{(p.description || "").split("\n")[0]}</p>
+      </a>
+    ))}
+  </section>
+</Base>

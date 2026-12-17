@@ -1,0 +1,12 @@
+{
+  "name": "iot-pattern-common",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SC 41 IoT pattern schemas, registry, templates, and samples",
+  "scripts": {
+    "registry:dev": "npm --prefix registry run dev",
+    "registry:build": "npm --prefix registry run build",
+    "registry:validate": "npm --prefix registry run validate",
+    "pages:install": "npm --prefix tools/pattern-pages install"
+  }
+}

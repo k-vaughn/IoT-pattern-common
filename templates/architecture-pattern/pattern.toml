@@ -1,0 +1,30 @@
+id = "sample-architecture-pattern"
+kind = "pattern"
+pattern_type = "Architecture Reference"
+name = "Sample Architecture Pattern"
+purl = "https://w3id.org/sc41/pattern/sample-architecture-pattern/0.1.0"
+purl_engine = "w3id"
+version = "0.1.0"
+git_tag = "v0.1.0"
+maturity = "pre-draft"
+last_updated = 2026-12-16
+originating_domain = "Example domain"
+general_purpose = "Y"
+entity_of_interest = "Example system of interest"
+description = """
+Stub architecture pattern for authors starting a new SC 41 pattern repository.
+Replace identifiers, PURL, and content before registration.
+"""
+content_ref = "pattern.xml"
+repository = "https://github.com/example/IoT-pattern-common"
+pages_url = "https://example.github.io/pattern-template/"
+homepage = "https://github.com/example/IoT-pattern-common"
+keywords = ["template", "SC41", "architecture-pattern"]
+
+[[conforms_to]]
+purl = "https://w3id.org/sc41/schema/architecture-pattern/0.1.0"
+href = "../../schemas/architecture-pattern.xsd"
+
+[approval]
+status = "proposed"
+body = "private"

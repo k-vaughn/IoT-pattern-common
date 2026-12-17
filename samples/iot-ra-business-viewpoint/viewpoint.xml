@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Viewpoint xmlns="http://iso-iec.example.org/sc41-viewpoint"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://iso-iec.example.org/sc41-viewpoint ../../schemas/viewpoint.xsd">
+  <Identification>
+    <Name>IoT RA Business Viewpoint</Name>
+    <PURL>https://purl.org/sc41/pattern/iot-ra-business-viewpoint/1.0.0</PURL>
+    <Version>1.0.0</Version>
+  </Identification>
+  <Overview>
+    Conventions for describing business stakeholders, organizational roles,
+    value exchanges, and commercial concerns that shape IoT system architectures.
+  </Overview>
+  <Concerns>
+    <Concern id="cn-value">
+      <Name>Business value and ROI</Name>
+      <Description>Whether IoT capabilities deliver measurable business outcomes.</Description>
+    </Concern>
+    <Concern id="cn-roles">
+      <Name>Organizational roles and accountability</Name>
+      <Description>Who owns, operates, supplies, and consumes IoT services.</Description>
+    </Concern>
+    <Concern id="cn-ecosystem">
+      <Name>Partner and ecosystem alignment</Name>
+      <Description>How multi-party business relationships affect architecture choices.</Description>
+    </Concern>
+  </Concerns>
+  <Aspects>
+    <Aspect id="as-enterprise">
+      <Name>Enterprise / business</Name>
+      <ConcernRef>cn-value</ConcernRef>
+      <ConcernRef>cn-roles</ConcernRef>
+      <ConcernRef>cn-ecosystem</ConcernRef>
+    </Aspect>
+  </Aspects>
+  <TypicalStakeholders>
+    <Stakeholder id="st-owner">
+      <Name>Business owner</Name>
+      <Role>owner</Role>
+      <ConcernRef>cn-value</ConcernRef>
+      <ConcernRef>cn-roles</ConcernRef>
+    </Stakeholder>
+    <Stakeholder id="st-operator">
+      <Name>Service operator</Name>
+      <Role>operator</Role>
+      <ConcernRef>cn-roles</ConcernRef>
+    </Stakeholder>
+    <Stakeholder id="st-partner">
+      <Name>Ecosystem partner</Name>
+      <Role>supplier</Role>
+      <ConcernRef>cn-ecosystem</ConcernRef>
+    </Stakeholder>
+  </TypicalStakeholders>
+  <ModelKinds>
+    <ModelKind id="mk-business">
+      <Name>Business relationship model</Name>
+      <Description>Organizations, roles, contractual relationships, and value flows.</Description>
+      <ConcernRef>cn-value</ConcernRef>
+      <ConcernRef>cn-roles</ConcernRef>
+      <AspectRef>as-enterprise</AspectRef>
+      <LanguageOrNotation>Business / enterprise viewpoint notation</LanguageOrNotation>
+      <Conventions>
+        Capture actors, roles, exchanges of value, and accountability boundaries
+        relevant to IoT product and service delivery.
+      </Conventions>
+    </ModelKind>
+  </ModelKinds>
+  <Sources>
+    <Source>
+      <Name>ISO/IEC/IEEE 42010:2022</Name>
+      <Href>https://www.iso.org/standard/74393.html</Href>
+    </Source>
+  </Sources>
+  <ViewMethods>
+    <ViewMethod>
+      <Name>Identify business actors and value flows</Name>
+      <Description>Enumerate organizations, roles, and value exchanges for the IoT offering.</Description>
+    </ViewMethod>
+  </ViewMethods>
+</Viewpoint>

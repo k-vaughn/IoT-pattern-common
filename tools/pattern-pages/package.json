@@ -1,0 +1,17 @@
+{
+  "name": "@sc41/pattern-pages",
+  "version": "0.1.0",
+  "description": "Generate human-readable GitHub Pages sites from SMART pattern XML + TOML",
+  "type": "module",
+  "bin": {
+    "pattern-pages": "./src/cli.js"
+  },
+  "scripts": {
+    "build": "node src/cli.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.1",
+    "marked": "^15.0.4",
+    "smol-toml": "^1.3.1"
+  }
+}

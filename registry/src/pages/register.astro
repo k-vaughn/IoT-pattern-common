@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Register · Pattern Registry">
+  <div class="wrap">
+    <h1 class="page-title">How to register</h1>
+    <div class="panel">
+      <ol>
+        <li>Author your pattern or schema in its own repository with SMART XML and a <code>pattern.toml</code> / <code>schema.toml</code> sidecar.</li>
+        <li>Tag a release (<code>vX.Y.Z</code>). Optionally publish a Pages site with the shared <code>pattern-pages</code> generator.</li>
+        <li>Open a pull request on this registry adding <code>catalog/patterns/&lt;id&gt;.toml</code> or <code>catalog/schemas/&lt;id&gt;.toml</code> (copy from your sidecar; maintainers may set <code>approval</code>).</li>
+        <li>CI validates TOML against <code>catalog/meta.schema.json</code>, checks absolute PURLs, and notes lineage references.</li>
+        <li>After merge, the static site rebuilds and your item appears in browse/search.</li>
+      </ol>
+      <p class="muted">
+        PURLs are publisher-owned (IEC, purl.org, w3id.org, DOI, etc.). Registry routes
+        <code>/item/&lt;id&gt;/</code> are convenience aliases only.
+      </p>
+      <p class="muted">
+        Use typed <code>[[related]]</code> links for lineage. Prefer
+        <code>aligns-with</code> when a domain pattern addresses the same (and
+        additional) concerns with different naming or presentation — reserve
+        <code>extends-schema</code> / <code>specializes</code> for true structural extension.
+        See <code>docs/RELATIONSHIPS.md</code>.
+      </p>
+    </div>
+  </div>
+</Base>
