@@ -1,5 +1,5 @@
 {
-  "$schema": "https://w3id.org/sc41/schema/architecture-pattern/json/0.1.0",
+  "$schema": "https://raw.githubusercontent.com/k-vaughn/IoT-pattern-common/main/schemas/json/architecture-pattern.schema.json",
   "documentType": "PatternDescription",
   "identification": {
     "name": "Sample Architecture Pattern",
