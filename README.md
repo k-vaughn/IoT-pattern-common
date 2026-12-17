@@ -30,8 +30,16 @@ Build (GitHub Pages base path configurable):
 
 ```bash
 cd registry
-REGISTRY_BASE_URL=https://<org>.github.io/IoT-pattern-common/ npm run build
+REGISTRY_BASE_URL=https://k-vaughn.github.io/IoT-pattern-common/ npm run build
 ```
+
+### GitHub Pages (Actions)
+
+1. **Settings → Pages → Source: GitHub Actions**
+2. Optional repo variable `REGISTRY_BASE_URL` = `https://k-vaughn.github.io/IoT-pattern-common/`
+3. Push to `main` (workflow `.github/workflows/pages.yml` builds `registry/` and deploys)
+
+External patterns (e.g. ARC-IT) run their own Pages workflow, which checks out this repo for `tools/pattern-pages`.
 
 ## Quick start — generate a pattern Pages site
 

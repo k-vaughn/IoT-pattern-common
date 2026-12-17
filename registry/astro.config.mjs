@@ -5,7 +5,7 @@ const base = process.env.REGISTRY_BASE_URL
   : "/IoT-pattern-common";
 
 export default defineConfig({
-  site: process.env.REGISTRY_BASE_URL || "https://example.github.io",
+  site: process.env.REGISTRY_BASE_URL || "https://k-vaughn.github.io/IoT-pattern-common/",
   base: base === "/" ? "/" : base,
   trailingSlash: "always",
 });

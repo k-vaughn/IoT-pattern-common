@@ -17,8 +17,8 @@ is a reference architecture for planning, defining, and integrating intelligent
 transportation systems (ITS).
 """
 content_ref = "ARC-IT_pattern.xml"
-repository = "https://github.com/example/IoT-pattern-arc-it"
-pages_url = "https://example.github.io/IoT-pattern-arc-it/"
+repository = "https://github.com/k-vaughn/IoT-pattern-arc-it"
+pages_url = "https://k-vaughn.github.io/IoT-pattern-arc-it/"
 homepage = "https://www.arc-it.net/"
 keywords = ["ITS", "ARC-IT", "reference-architecture", "42010"]
 

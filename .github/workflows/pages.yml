@@ -29,7 +29,8 @@ jobs:
       - run: npm run build
         working-directory: registry
         env:
-          REGISTRY_BASE_URL: ${{ vars.REGISTRY_BASE_URL || 'https://example.github.io/IoT-pattern-common/' }}
+          # Override via repo variable REGISTRY_BASE_URL if the Pages URL differs
+          REGISTRY_BASE_URL: ${{ vars.REGISTRY_BASE_URL != '' && vars.REGISTRY_BASE_URL || 'https://k-vaughn.github.io/IoT-pattern-common/' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: registry/dist
