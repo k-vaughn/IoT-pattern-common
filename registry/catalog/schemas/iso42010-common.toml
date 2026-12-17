@@ -1,23 +1,5 @@
+# Pointer to schemas/meta/iso42010-common.toml — single source in monorepo
 id = "schema-iso42010-common"
 kind = "schema"
-pattern_type = "Schema"
-name = "ISO/IEC/IEEE 42010 Building Blocks"
-purl = "https://w3id.org/sc41/schema/iso42010-common/0.1.0"
-purl_engine = "w3id"
-version = "0.1.0"
-git_tag = "v0.1.0"
-maturity = "draft"
-last_updated = 2026-12-16
-originating_domain = "Systems and software architecture description"
-general_purpose = "Y"
-description = """
-Shared 42010 building blocks: stakeholder, concern, perspective, aspect,
-model kind, legend, correspondence, rationale, plus SMART Provision/Definition hooks.
-"""
-content_ref = "schemas/iso42010-common.xsd"
-homepage = "https://github.com/example/IoT-pattern-common"
-keywords = ["schema", "42010", "SMART", "SC41"]
-
-[approval]
-status = "registered"
-body = "IEC"
+entry_source = "sidecar"
+source_local = "schemas/meta/iso42010-common.toml"

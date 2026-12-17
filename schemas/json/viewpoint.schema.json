@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/sc41/schema/viewpoint/json/0.1.0",
+  "title": "Architecture viewpoint (canonical JSON)",
+  "description": "Canonical JSON mirroring viewpoint.xsd (ISO/IEC/IEEE 42010 clause 8).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "documentType",
+    "identification",
+    "concerns",
+    "aspects",
+    "typicalStakeholders",
+    "modelKinds"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "documentType": {
+      "type": "string",
+      "const": "Viewpoint"
+    },
+    "identification": {
+      "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/OptionalVersionIdentification"
+    },
+    "overview": { "type": "string" },
+    "concerns": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Concern" }
+    },
+    "perspectives": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Perspective" }
+    },
+    "aspects": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Aspect" }
+    },
+    "typicalStakeholders": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Stakeholder" }
+    },
+    "modelKinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/ModelKind" }
+    },
+    "legends": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Legend" }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/LabeledUri" }
+    },
+    "viewMethods": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/NamedDescription" }
+    },
+    "correspondenceRules": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/CorrespondenceRule" }
+    },
+    "guidance": { "type": "string" }
+  }
+}

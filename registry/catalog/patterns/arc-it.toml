@@ -1,40 +1,12 @@
+# Catalog pointer — do not duplicate pattern fields here.
+# Resolved at registry build time from the pattern repo sidecar.
 id = "arc-it"
 kind = "pattern"
-pattern_type = "Architecture Reference"
-name = "Architecture Reference for Cooperative and Intelligent Transportation"
-purl = "https://www.arc-it.net/id/arc-it/9.4"
-purl_engine = "publisher"
-version = "9.4"
-git_tag = "v9.4"
-maturity = "approved"
-last_updated = 2026-10-15
-originating_domain = "Intelligent Transportation Systems"
-general_purpose = "N"
-entity_of_interest = "Cooperative and Intelligent Transportation Systems"
-description = """
-The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT)
-is a reference architecture for planning, defining, and integrating intelligent
-transportation systems (ITS).
-"""
-content_ref = "ARC-IT_pattern.xml"
-repository = "https://github.com/k-vaughn/IoT-pattern-arc-it"
-pages_url = "https://k-vaughn.github.io/IoT-pattern-arc-it/"
-homepage = "https://www.arc-it.net/"
-keywords = ["ITS", "ARC-IT", "reference-architecture", "42010"]
+entry_source = "sidecar"
+source_local = "../IoT-pattern-arc-it/pattern.toml"
+source_url = "https://raw.githubusercontent.com/k-vaughn/IoT-pattern-arc-it/main/pattern.toml"
 
-[[conforms_to]]
-purl = "https://w3id.org/sc41/schema/architecture-pattern/0.1.0"
-href = "schemas/architecture-pattern.xsd"
-
-[[related]]
-purl = "https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0"
-relationship = "aligns-with"
-note = """
-ARC-IT aligns with the IoT Reference Architecture. Not a straight structural
-extension — different naming and presentation — while addressing the same and
-additional ITS-specific concerns.
-"""
-
+# Optional registry-maintainer override (wins over sidecar approval)
 [approval]
 status = "registered"
 body = "SDO"

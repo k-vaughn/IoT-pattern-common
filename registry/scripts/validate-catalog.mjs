@@ -5,10 +5,12 @@ import { fileURLToPath } from "node:url";
 import { parse as parseToml } from "smol-toml";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { resolveCatalogEntry } from "./resolve-entry.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, "..");
-const schema = JSON.parse(fs.readFileSync(path.join(root, "catalog", "meta.schema.json"), "utf8"));
+const registryRoot = path.resolve(__dirname, "..");
+const monorepoRoot = path.resolve(registryRoot, "..");
+const schema = JSON.parse(fs.readFileSync(path.join(registryRoot, "catalog", "meta.schema.json"), "utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 const validate = ajv.compile(schema);
@@ -22,13 +24,22 @@ function walk(dir) {
   });
 }
 
-const files = walk(path.join(root, "catalog"));
+const files = walk(path.join(registryRoot, "catalog"));
 const entries = [];
 let failed = false;
 
 for (const file of files) {
-  const data = parseToml(fs.readFileSync(file, "utf8"));
-  // Dates from smol-toml may be Date objects
+  const pointer = parseToml(fs.readFileSync(file, "utf8"));
+  const rel = path.relative(registryRoot, file);
+  let data;
+  try {
+    data = await resolveCatalogEntry(pointer, { monorepoRoot, catalogFile: rel });
+  } catch (err) {
+    failed = true;
+    console.error(`Resolve error in ${rel}: ${err.message}`);
+    continue;
+  }
+
   const normalized = {
     ...data,
     last_updated:
@@ -36,10 +47,16 @@ for (const file of files) {
         ? data.last_updated.toISOString().slice(0, 10)
         : data.last_updated,
   };
+  // Drop internal resolve metadata before schema check
+  delete normalized._resolved_from;
+  delete normalized.entry_source;
+  delete normalized.source_local;
+  delete normalized.source_url;
+
   const ok = validate(normalized);
   if (!ok) {
     failed = true;
-    console.error(`Schema errors in ${path.relative(root, file)}:`);
+    console.error(`Schema errors in resolved ${rel}:`);
     for (const err of validate.errors || []) {
       console.error(`  ${err.instancePath || "/"} ${err.message}`);
     }
@@ -49,11 +66,7 @@ for (const file of files) {
 
 const purlIndex = new Map(entries.filter((e) => e.purl).map((e) => [e.purl, e]));
 for (const e of entries) {
-  for (const rel of [
-    ...(e.conforms_to || []),
-    ...(e.related || []),
-    ...(e.specializes || []),
-  ]) {
+  for (const rel of [...(e.conforms_to || []), ...(e.related || []), ...(e.specializes || [])]) {
     if (!rel.purl) continue;
     if (!purlIndex.has(rel.purl)) {
       console.warn(`Note: ${e.id} references external/unregistered purl ${rel.purl}`);
@@ -62,4 +75,4 @@ for (const e of entries) {
 }
 
 if (failed) process.exit(1);
-console.log(`Validated ${files.length} catalog TOML file(s).`);
+console.log(`Validated ${files.length} catalog TOML file(s) (after sidecar resolve).`);

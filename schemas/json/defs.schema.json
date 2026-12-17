@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/sc41/schema/json/defs/0.1.0",
+  "title": "SC 41 pattern shared definitions",
+  "description": "Shared types mirroring pattern-common.xsd and iso42010-common.xsd for the canonical JSON pattern model.",
+  "$defs": {
+    "MarkdownString": {
+      "type": "string",
+      "description": "Markdown narrative (SMART L2 document content)."
+    },
+    "MaturityCode": {
+      "type": "string",
+      "enum": ["pre-draft", "draft", "final-draft", "approved", "deprecated", "unspecified"]
+    },
+    "YesNo": {
+      "type": "string",
+      "enum": ["Y", "N"]
+    },
+    "ProvisionKind": {
+      "type": "string",
+      "enum": [
+        "requirement",
+        "recommendation",
+        "permission",
+        "possibility",
+        "capability",
+        "external-constraint"
+      ]
+    },
+    "Identification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "purl", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "purl": { "type": "string", "format": "uri" },
+        "version": { "type": "string" }
+      }
+    },
+    "OptionalVersionIdentification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "purl"],
+      "properties": {
+        "name": { "type": "string" },
+        "purl": { "type": "string", "format": "uri" },
+        "version": { "type": "string" }
+      }
+    },
+    "Status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lastUpdated", "maturity"],
+      "properties": {
+        "lastUpdated": { "type": "string", "format": "date" },
+        "maturity": { "$ref": "#/$defs/MaturityCode" }
+      }
+    },
+    "Context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["originatingDomain", "generalPurpose"],
+      "properties": {
+        "originatingDomain": { "type": "string" },
+        "generalPurpose": { "$ref": "#/$defs/YesNo" },
+        "entityOfInterest": { "type": "string" },
+        "environment": { "type": "string" }
+      }
+    },
+    "Provision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "statement"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "$ref": "#/$defs/ProvisionKind" },
+        "statement": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "Definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "term", "definitionText"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "term": { "type": "string" },
+        "definitionText": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "LabeledUri": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["href"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "href": { "type": "string", "format": "uri" }
+      }
+    },
+    "NamedDescription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "Stakeholder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "description": { "type": "string" },
+        "concernRefs": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Concern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "stakeholderRefs": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Perspective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "concernRefs": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Aspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "concernRefs": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "ModelKind": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "concernRefs": { "type": "array", "items": { "type": "string" } },
+        "perspectiveRefs": { "type": "array", "items": { "type": "string" } },
+        "aspectRefs": { "type": "array", "items": { "type": "string" } },
+        "languageOrNotation": { "type": "string" },
+        "conventions": { "type": "string" },
+        "metamodelRef": { "type": "string", "format": "uri" },
+        "viewMethods": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/NamedDescription" }
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LabeledUri" }
+        }
+      }
+    },
+    "Legend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "conventions": { "type": "string" }
+      }
+    },
+    "Correspondence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "relationship", "from", "to"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "relationship": { "type": "string" },
+        "from": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "to": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "ruleRef": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "CorrespondenceRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "method": { "type": "string" }
+      }
+    },
+    "ArchitectureRationale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "decision", "rationale"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "decision": { "type": "string" },
+        "rationale": { "type": "string" },
+        "alternatives": { "type": "string" },
+        "concernRefs": { "type": "array", "items": { "type": "string" } },
+        "affects": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "KnownIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "severity": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "RelatedPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetId", "relationship"],
+      "properties": {
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "relationship": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "ViewpointLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["href"],
+      "properties": {
+        "name": { "type": "string" },
+        "href": {
+          "type": "string",
+          "description": "Absolute URI or repo-relative path to a viewpoint resource."
+        },
+        "schema": {
+          "type": "string",
+          "const": "http://iso-iec.example.org/sc41-viewpoint"
+        }
+      }
+    },
+    "ViewLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["href", "governingViewpoint"],
+      "properties": {
+        "name": { "type": "string" },
+        "href": {
+          "type": "string",
+          "description": "Absolute URI or repo-relative path to a view resource."
+        },
+        "governingViewpoint": { "$ref": "#/$defs/ViewpointLink" },
+        "schema": {
+          "type": "string",
+          "const": "http://iso-iec.example.org/sc41-view"
+        }
+      }
+    },
+    "ContentBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patternType", "description"],
+      "properties": {
+        "patternType": { "type": "string" },
+        "description": { "$ref": "#/$defs/MarkdownString" },
+        "provisions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Provision" }
+        },
+        "definitions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Definition" }
+        }
+      }
+    },
+    "ViewComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "modelKindRef"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "modelKindRef": { "type": "string" },
+        "description": { "type": "string" },
+        "content": { "type": "string" },
+        "href": { "type": "string" }
+      },
+      "oneOf": [
+        { "required": ["content"] },
+        { "required": ["href"] }
+      ]
+    }
+  }
+}

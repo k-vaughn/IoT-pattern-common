@@ -7,6 +7,11 @@
   "properties": {
     "id": { "type": "string", "minLength": 1 },
     "kind": { "type": "string", "enum": ["pattern", "schema"] },
+    "entry_source": { "type": "string", "enum": ["sidecar", "inline"] },
+    "source_local": { "type": "string" },
+    "source_url": { "type": "string" },
+    "_resolved_from": { "type": "string" },
+    "_catalog_path": { "type": "string" },
     "pattern_type": { "type": "string" },
     "name": { "type": "string", "minLength": 1 },
     "purl": { "type": "string", "format": "uri" },

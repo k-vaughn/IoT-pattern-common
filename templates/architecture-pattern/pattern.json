@@ -1,0 +1,52 @@
+{
+  "$schema": "https://w3id.org/sc41/schema/architecture-pattern/json/0.1.0",
+  "documentType": "PatternDescription",
+  "identification": {
+    "name": "Sample Architecture Pattern",
+    "purl": "https://w3id.org/sc41/pattern/sample-architecture-pattern/0.1.0",
+    "version": "0.1.0"
+  },
+  "status": {
+    "lastUpdated": "2026-12-16",
+    "maturity": "pre-draft"
+  },
+  "context": {
+    "originatingDomain": "Example domain",
+    "generalPurpose": "Y",
+    "entityOfInterest": "Example system of interest"
+  },
+  "content": {
+    "patternType": "Architecture Reference",
+    "description": "Replace this stub with your architecture pattern description.",
+    "provisions": [
+      {
+        "id": "prov-001",
+        "kind": "requirement",
+        "statement": "Authors shall supply a stable PURL and version tag before registration."
+      }
+    ],
+    "definitions": [
+      {
+        "id": "def-pattern",
+        "term": "pattern",
+        "definitionText": "A reusable architecture description conforming to an SC 41 schema."
+      }
+    ],
+    "indirectLink": "https://example.org/pattern-landing"
+  },
+  "stakeholders": [
+    {
+      "id": "st-author",
+      "name": "Pattern author",
+      "role": "developer",
+      "concernRefs": ["cn-reuse"]
+    }
+  ],
+  "concerns": [
+    {
+      "id": "cn-reuse",
+      "name": "Reusable architecture description",
+      "stakeholderRefs": ["st-author"]
+    }
+  ]
+}

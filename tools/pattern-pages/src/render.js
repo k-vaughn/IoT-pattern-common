@@ -46,7 +46,7 @@ function layout({ title, meta, body, nav }) {
 </head>
 <body>
   <header class="site-header">
-    <p class="eyebrow">SC 41 pattern · SMART L2/L3 XML</p>
+    <p class="eyebrow">SC 41 pattern · SMART L2/L3</p>
     <h1>${esc(meta.name || title)}</h1>
     <p class="lede">${esc((meta.description || "").split("\n")[0] || "")}</p>
     <nav class="meta-bar">
@@ -57,7 +57,7 @@ function layout({ title, meta, body, nav }) {
     ${body}
   </main>
   <footer class="site-footer">
-    <p>Generated from <code>${esc(meta.content_ref || "")}</code> · presentation derived from machine-readable XML</p>
+    <p>Generated from <code>${esc(meta.content_ref || "")}</code> · presentation derived from canonical pattern source</p>
   </footer>
 </body>
 </html>`;
@@ -67,7 +67,7 @@ function metaLinks(meta) {
   const bits = [];
   if (meta.purl) bits.push(`<a href="${esc(meta.purl)}">PURL</a>`);
   if (meta.homepage) bits.push(`<a href="${esc(meta.homepage)}">Homepage</a>`);
-  if (meta.content_ref) bits.push(`<a href="../${esc(meta.content_ref)}">Raw XML</a>`);
+  if (meta.content_ref) bits.push(`<a href="../${esc(meta.content_ref)}">Source</a>`);
   if (meta.version) bits.push(`<span>v${esc(meta.version)}</span>`);
   if (meta.maturity) bits.push(`<span>${esc(meta.maturity)}</span>`);
   return bits.join(" · ");

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:30:31.168Z",
+  "generated_at": "2026-12-17T21:05:27.914Z",
   "count": 9,
   "entries": [
     {
@@ -16,37 +16,39 @@
       "originating_domain": "Intelligent Transportation Systems",
       "general_purpose": "N",
       "entity_of_interest": "Cooperative and Intelligent Transportation Systems",
-      "description": "ARC-IT Enterprise Viewpoint. Aligns with the IoT RA Business Viewpoint for\noverlapping concerns; uses ARC-IT naming and presentation and addresses\nadditional ITS-specific concerns.\n",
-      "content_ref": "viewpoints/enterprise.xml",
-      "repository": "https://github.com/example/IoT-pattern-arc-it",
+      "description": "ARC-IT Enterprise Viewpoint: organizations and other entities that plan, develop,\noperate, maintain, or use ITS, including roles, relationships, and needs.\n",
+      "content_ref": "enterprise.xml",
       "homepage": "https://www.arc-it.net/",
       "keywords": [
         "ITS",
         "ARC-IT",
         "enterprise",
-        "viewpoint"
+        "viewpoint",
+        "42010"
       ],
       "conforms_to": [
         {
           "purl": "https://w3id.org/sc41/schema/viewpoint/0.1.0",
-          "href": "schemas/viewpoint.xsd"
+          "href": "../../IoT-pattern-common/schemas/viewpoint.xsd"
         }
       ],
       "related": [
         {
           "purl": "https://purl.org/sc41/pattern/iot-ra-business-viewpoint/1.0.0",
           "relationship": "aligns-with",
-          "note": "Concern-aligned with IoT RA Business Viewpoint; not a straight structural extension."
+          "note": "Aligns with the IoT RA Business Viewpoint for overlapping business/enterprise concerns.\nUses ARC-IT naming and presentation; not a straight structural specialization.\nAlso addresses ITS-specific additional concerns.\n"
         },
         {
           "purl": "https://www.arc-it.net/id/arc-it/9.4",
-          "relationship": "viewpoint-of"
+          "relationship": "viewpoint-of",
+          "note": "Governing architecture pattern: ARC-IT."
         }
       ],
       "approval": {
         "status": "registered",
         "body": "SDO"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-arc-it/viewpoints/enterprise.toml",
       "_catalog_path": "patterns/arc-it-enterprise-viewpoint.toml"
     },
     {
@@ -85,6 +87,7 @@
         "status": "registered",
         "body": "IEC"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-common/schemas/meta/architecture-pattern.toml",
       "_catalog_path": "schemas/architecture-pattern.toml"
     },
     {
@@ -97,14 +100,14 @@
       "version": "9.4",
       "git_tag": "v9.4",
       "maturity": "approved",
-      "last_updated": "Wed Oct 14 2026 20:00:00 GMT-0400 (Eastern Daylight Time)",
+      "last_updated": "2026-10-15",
       "originating_domain": "Intelligent Transportation Systems",
       "general_purpose": "N",
       "entity_of_interest": "Cooperative and Intelligent Transportation Systems",
-      "description": "The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT)\nis a reference architecture for planning, defining, and integrating intelligent\ntransportation systems (ITS).\n",
+      "description": "The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT) is a reference architecture for planning, defining, and integrating intelligent transportation systems (ITS). It provides a common framework and vocabulary for describing transportation services, stakeholder needs and roles, system functions, physical systems, information exchanges, and communications standards. ARC-IT does not prescribe a particular implementation. Regional and project architectures are developed by tailoring its content to their needs.",
       "content_ref": "ARC-IT_pattern.xml",
-      "repository": "https://github.com/example/IoT-pattern-arc-it",
-      "pages_url": "https://example.github.io/IoT-pattern-arc-it/",
+      "repository": "https://github.com/k-vaughn/IoT-pattern-arc-it",
+      "pages_url": "https://k-vaughn.github.io/IoT-pattern-arc-it/",
       "homepage": "https://www.arc-it.net/",
       "keywords": [
         "ITS",
@@ -115,20 +118,21 @@
       "conforms_to": [
         {
           "purl": "https://w3id.org/sc41/schema/architecture-pattern/0.1.0",
-          "href": "schemas/architecture-pattern.xsd"
+          "href": "../IoT-pattern-common/schemas/architecture-pattern.xsd"
         }
       ],
       "related": [
         {
           "purl": "https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0",
           "relationship": "aligns-with",
-          "note": "ARC-IT aligns with the IoT Reference Architecture. Not a straight structural\nextension — different naming and presentation — while addressing the same and\nadditional ITS-specific concerns.\n"
+          "note": "ARC-IT aligns with the IoT Reference Architecture at the architecture-pattern level.\nIt is not a straight schema/structure extension; naming and methods of presentation differ,\nbut it is intended to address the same concerns as well as ITS-specific additional concerns.\n\n"
         }
       ],
       "approval": {
         "status": "registered",
         "body": "SDO"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-arc-it/pattern.toml",
       "_catalog_path": "patterns/arc-it.toml"
     },
     {
@@ -167,6 +171,7 @@
         "status": "registered",
         "body": "IEC"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-common/schemas/meta/view.toml",
       "_catalog_path": "schemas/view.toml"
     },
     {
@@ -205,6 +210,7 @@
         "status": "registered",
         "body": "IEC"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-common/schemas/meta/viewpoint.toml",
       "_catalog_path": "schemas/viewpoint.toml"
     },
     {
@@ -221,10 +227,10 @@
       "originating_domain": "Internet of Things",
       "general_purpose": "Y",
       "entity_of_interest": "IoT systems and business ecosystems",
-      "description": "Business / enterprise viewpoint of the IoT Reference Architecture.\nDomain viewpoints such as ARC-IT Enterprise Viewpoint may align with this\nviewpoint without being structural specializations of it.\n",
-      "content_ref": "samples/iot-ra-business-viewpoint/viewpoint.xml",
+      "description": "Business / enterprise viewpoint of the IoT Reference Architecture. Frames\norganizational roles, value exchange, and business concerns for IoT deployments.\nDomain viewpoints (e.g. ARC-IT Enterprise Viewpoint) may align with this viewpoint\nby addressing the same and additional concerns without being a straight structural\nextension.\n",
+      "content_ref": "viewpoint.xml",
       "repository": "https://github.com/example/IoT-pattern-common",
-      "pages_url": "https://example.github.io/IoT-pattern-common/samples/iot-ra-business-viewpoint/",
+      "pages_url": "https://example.github.io/iot-business-viewpoint/",
       "homepage": "https://github.com/example/IoT-pattern-common",
       "keywords": [
         "IoT",
@@ -236,19 +242,21 @@
       "conforms_to": [
         {
           "purl": "https://w3id.org/sc41/schema/viewpoint/0.1.0",
-          "href": "schemas/viewpoint.xsd"
+          "href": "../../schemas/viewpoint.xsd"
         }
       ],
       "related": [
         {
           "purl": "https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0",
-          "relationship": "viewpoint-of"
+          "relationship": "viewpoint-of",
+          "note": "Architecture viewpoint belonging to the IoT Reference Architecture."
         }
       ],
       "approval": {
         "status": "registered",
         "body": "IEC"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-common/samples/iot-ra-business-viewpoint/pattern.toml",
       "_catalog_path": "patterns/iot-ra-business-viewpoint.toml"
     },
     {
@@ -265,10 +273,10 @@
       "originating_domain": "Internet of Things",
       "general_purpose": "Y",
       "entity_of_interest": "IoT systems",
-      "description": "Prototype stub for an IoT Reference Architecture pattern. Domain architectures\nmay align with this RA without being structural specializations of it.\n",
-      "content_ref": "samples/iot-reference-architecture/pattern.xml",
+      "description": "Prototype stub for an IoT Reference Architecture (IoT RA) pattern. Domain\narchitectures such as ARC-IT may align with this RA — addressing overlapping\nconcerns with their own naming and presentation — without being structural\nspecializations of it.\n",
+      "content_ref": "pattern.xml",
       "repository": "https://github.com/example/IoT-pattern-common",
-      "pages_url": "https://example.github.io/IoT-pattern-common/samples/iot-reference-architecture/",
+      "pages_url": "https://example.github.io/iot-reference-architecture/",
       "homepage": "https://github.com/example/IoT-pattern-common",
       "keywords": [
         "IoT",
@@ -279,19 +287,21 @@
       "conforms_to": [
         {
           "purl": "https://w3id.org/sc41/schema/architecture-pattern/0.1.0",
-          "href": "schemas/architecture-pattern.xsd"
+          "href": "../../schemas/architecture-pattern.xsd"
         }
       ],
       "related": [
         {
           "purl": "https://purl.org/sc41/pattern/iot-ra-business-viewpoint/1.0.0",
-          "relationship": "includes-viewpoint"
+          "relationship": "includes-viewpoint",
+          "note": "IoT RA Business Viewpoint is one of the RA's architecture viewpoints."
         }
       ],
       "approval": {
         "status": "registered",
         "body": "IEC"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-common/samples/iot-reference-architecture/pattern.toml",
       "_catalog_path": "patterns/iot-reference-architecture.toml"
     },
     {
@@ -320,6 +330,7 @@
         "status": "registered",
         "body": "IEC"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-common/schemas/meta/iso42010-common.toml",
       "_catalog_path": "schemas/iso42010-common.toml"
     },
     {
@@ -348,6 +359,7 @@
         "status": "registered",
         "body": "IEC"
       },
+      "_resolved_from": "/Users/kvaughn/GitHub/IoT-pattern-common/schemas/meta/pattern-common.toml",
       "_catalog_path": "schemas/pattern-common.toml"
     }
   ],

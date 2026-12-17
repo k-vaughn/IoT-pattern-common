@@ -1,34 +1,4 @@
 id = "iot-reference-architecture"
 kind = "pattern"
-pattern_type = "Architecture Reference"
-name = "IoT Reference Architecture"
-purl = "https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0"
-purl_engine = "w3id"
-version = "0.1.0"
-git_tag = "v0.1.0"
-maturity = "draft"
-last_updated = 2026-12-17
-originating_domain = "Internet of Things"
-general_purpose = "Y"
-entity_of_interest = "IoT systems"
-description = """
-Prototype stub for an IoT Reference Architecture pattern. Domain architectures
-may align with this RA without being structural specializations of it.
-"""
-content_ref = "samples/iot-reference-architecture/pattern.xml"
-repository = "https://github.com/example/IoT-pattern-common"
-pages_url = "https://example.github.io/IoT-pattern-common/samples/iot-reference-architecture/"
-homepage = "https://github.com/example/IoT-pattern-common"
-keywords = ["IoT", "reference-architecture", "30141", "SC41"]
-
-[[conforms_to]]
-purl = "https://w3id.org/sc41/schema/architecture-pattern/0.1.0"
-href = "schemas/architecture-pattern.xsd"
-
-[[related]]
-purl = "https://purl.org/sc41/pattern/iot-ra-business-viewpoint/1.0.0"
-relationship = "includes-viewpoint"
-
-[approval]
-status = "registered"
-body = "IEC"
+entry_source = "sidecar"
+source_local = "samples/iot-reference-architecture/pattern.toml"

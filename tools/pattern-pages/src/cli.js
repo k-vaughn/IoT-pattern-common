@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * pattern-pages — XML + pattern.toml → static HTML site for GitHub Pages.
+ * pattern-pages — pattern.json (or legacy XML) + pattern.toml → static HTML site.
  *
  * Usage:
  *   node cli.js --root <pattern-repo> [--out site] [--toml pattern.toml]
@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseToml } from "smol-toml";
-import { XMLParser } from "fast-xml-parser";
+import { loadContent } from "./load-content.js";
 import { renderSite } from "./render.js";
 
 function arg(name, fallback) {
@@ -34,43 +34,14 @@ if (!contentRef) {
   process.exit(1);
 }
 
-const xmlPath = path.join(root, contentRef);
-if (!fs.existsSync(xmlPath)) {
-  console.error(`Missing content file: ${xmlPath}`);
+const contentPath = path.join(root, contentRef);
+if (!fs.existsSync(contentPath)) {
+  console.error(`Missing content file: ${contentPath}`);
   process.exit(1);
 }
 
-const parser = new XMLParser({
-  ignoreAttributes: false,
-  attributeNamePrefix: "@_",
-  textNodeName: "#text",
-  isArray: (name) =>
-    [
-      "Stakeholder",
-      "Concern",
-      "Aspect",
-      "Perspective",
-      "Viewpoint",
-      "View",
-      "ViewComponent",
-      "ModelKind",
-      "Correspondence",
-      "ArchitectureRationale",
-      "RelatedPattern",
-      "Provision",
-      "Definition",
-      "Source",
-      "ViewMethod",
-      "ConcernRef",
-      "StakeholderRef",
-      "From",
-      "To",
-      "Affects",
-    ].includes(name),
-});
-
-const xmlObj = parser.parse(fs.readFileSync(xmlPath, "utf8"));
-const htmlFiles = renderSite(meta, xmlObj, { contentRef });
+const { sourceKind, xmlObj } = loadContent(contentPath);
+const htmlFiles = renderSite(meta, xmlObj, { contentRef, sourceKind });
 
 fs.mkdirSync(outDir, { recursive: true });
 for (const [rel, html] of Object.entries(htmlFiles)) {
@@ -79,4 +50,6 @@ for (const [rel, html] of Object.entries(htmlFiles)) {
   fs.writeFileSync(dest, html, "utf8");
 }
 
-console.log(`Wrote ${Object.keys(htmlFiles).length} file(s) to ${outDir}`);
+console.log(
+  `Wrote ${Object.keys(htmlFiles).length} file(s) to ${outDir} (from ${sourceKind})`
+);

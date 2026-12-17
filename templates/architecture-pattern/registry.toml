@@ -1,0 +1,18 @@
+# Registry-only facts. Body content lives in pattern.json.
+id = "sample-architecture-pattern"
+kind = "pattern"
+content_ref = "pattern.json"
+purl_engine = "w3id"
+git_tag = "v0.1.0"
+repository = "https://github.com/example/IoT-pattern-common"
+pages_url = "https://example.github.io/pattern-template/"
+homepage = "https://github.com/example/IoT-pattern-common"
+keywords = ["template", "SC41", "architecture-pattern"]
+
+[[conforms_to]]
+purl = "https://w3id.org/sc41/schema/architecture-pattern/0.1.0"
+href = "../../schemas/architecture-pattern.xsd"
+
+[approval]
+status = "proposed"
+body = "private"

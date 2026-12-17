@@ -3,11 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseToml } from "smol-toml";
+import { resolveCatalogEntry } from "./resolve-entry.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, "..");
-const catalogRoot = path.join(root, "catalog");
-const outDir = path.join(root, "src", "data");
+const registryRoot = path.resolve(__dirname, "..");
+const monorepoRoot = path.resolve(registryRoot, "..");
+const catalogRoot = path.join(registryRoot, "catalog");
+const outDir = path.join(registryRoot, "src", "data");
 const outFile = path.join(outDir, "catalog.json");
 
 function walk(dir) {
@@ -22,16 +24,21 @@ function walk(dir) {
 }
 
 const files = [...walk(path.join(catalogRoot, "patterns")), ...walk(path.join(catalogRoot, "schemas"))];
-const entries = files.map((file) => {
-  const raw = fs.readFileSync(file, "utf8");
-  const data = parseToml(raw);
+
+const entries = [];
+for (const file of files) {
+  const pointer = parseToml(fs.readFileSync(file, "utf8"));
   const rel = path.relative(catalogRoot, file).replaceAll("\\", "/");
-  return {
+  const data = await resolveCatalogEntry(pointer, {
+    monorepoRoot,
+    catalogFile: rel,
+  });
+  entries.push({
     ...data,
     last_updated: data.last_updated != null ? String(data.last_updated) : undefined,
     _catalog_path: rel,
-  };
-});
+  });
+}
 
 const ids = new Map();
 const purls = new Map();
@@ -45,7 +52,6 @@ for (const e of entries) {
     purls.set(e.purl, e);
   }
   try {
-    // Absolute URI check
     // eslint-disable-next-line no-new
     new URL(e.purl);
   } catch {

@@ -1,3 +1,7 @@
+# GENERATED FILE — do not edit by hand.
+# Source of truth: pattern JSON + registry.toml
+# Regenerate: node ../IoT-pattern-common/tools/sync-pattern-meta/sync.mjs --root .
+
 id = "sample-architecture-pattern"
 kind = "pattern"
 pattern_type = "Architecture Reference"
@@ -7,15 +11,12 @@ purl_engine = "w3id"
 version = "0.1.0"
 git_tag = "v0.1.0"
 maturity = "pre-draft"
-last_updated = 2026-12-16
+last_updated = "2026-12-16"
 originating_domain = "Example domain"
 general_purpose = "Y"
 entity_of_interest = "Example system of interest"
-description = """
-Stub architecture pattern for authors starting a new SC 41 pattern repository.
-Replace identifiers, PURL, and content before registration.
-"""
-content_ref = "pattern.xml"
+description = "Replace this stub with your architecture pattern description."
+content_ref = "pattern.json"
 repository = "https://github.com/example/IoT-pattern-common"
 pages_url = "https://example.github.io/pattern-template/"
 homepage = "https://github.com/example/IoT-pattern-common"

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/sc41/schema/view/json/0.1.0",
+  "title": "Architecture view (canonical JSON)",
+  "description": "Canonical JSON mirroring view.xsd (ISO/IEC/IEEE 42010).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["documentType", "identification", "governingViewpoint", "viewComponents"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "documentType": {
+      "type": "string",
+      "const": "View"
+    },
+    "identification": {
+      "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/OptionalVersionIdentification"
+    },
+    "overview": { "type": "string" },
+    "supplementaryInfo": { "type": "string" },
+    "governingViewpoint": {
+      "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/ViewpointLink"
+    },
+    "viewComponents": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/ViewComponent" }
+    },
+    "knownIssues": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/KnownIssue" }
+    },
+    "correspondences": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Correspondence" }
+    }
+  }
+}

@@ -1,13 +1,27 @@
 # Registration workflow
 
-1. Publish a tagged release of your pattern/schema repo containing:
-   - SMART XML (and XSD if a schema)
-   - `pattern.toml` or `schema.toml`
-   - optional Pages site URL
-2. Copy the TOML into this registry under `catalog/patterns/` or `catalog/schemas/`.
-3. Open a pull request. CI runs `npm run validate` and `npm run build`.
-4. Maintainers set or confirm `[approval]` and merge.
-5. GitHub Pages (or later IEC hosting) republishes the catalog site.
+1. In the pattern repo, maintain **`pattern.json`** (canonical content) and **`registry.toml`** (URLs, keywords, related, approval).
+2. Generate the published sidecar (do not hand-edit):
+   ```bash
+   node ../IoT-pattern-common/tools/sync-pattern-meta/sync.mjs --root .
+   ```
+3. Open a PR on this registry adding a **pointer** under `catalog/patterns/<id>.toml`:
+   ```toml
+   id = "my-pattern"
+   kind = "pattern"
+   entry_source = "sidecar"
+   source_local = "../my-pattern-repo/pattern.toml"
+   source_url = "https://raw.githubusercontent.com/org/my-pattern/main/pattern.toml"
+   [approval]
+   status = "registered"
+   body = "IEC"
+   ```
+4. CI resolves the sidecar, validates, and builds the site. Maintainers may override `[approval]` on the pointer only.
+5. GitHub Pages republishes the catalog.
+
+**Not required for registration:** ReqIF, SMART XML, or a Pages `site/` directory. Those are optional projections.
+
+See `docs/METADATA.md` in the monorepo root.
 
 ## PURL policy
 

@@ -1,31 +1,5 @@
+# Pointer to schemas/meta/architecture-pattern.toml — single source in monorepo
 id = "schema-architecture-pattern"
 kind = "schema"
-pattern_type = "Schema"
-name = "Architecture Pattern Schema"
-purl = "https://w3id.org/sc41/schema/architecture-pattern/0.1.0"
-purl_engine = "w3id"
-version = "0.1.0"
-git_tag = "v0.1.0"
-maturity = "draft"
-last_updated = 2026-12-16
-originating_domain = "IoT reference architectures / IEC 30141"
-general_purpose = "Y"
-description = """
-Architecture pattern document schema supporting IEC 30141 stage-1 templates
-with optional Viewpoint/View links and 42010 AD-level sections.
-"""
-content_ref = "schemas/architecture-pattern.xsd"
-homepage = "https://github.com/example/IoT-pattern-common"
-keywords = ["schema", "architecture-pattern", "30141", "SC41"]
-
-[[related]]
-purl = "https://w3id.org/sc41/schema/pattern-common/0.1.0"
-relationship = "extends-schema"
-
-[[related]]
-purl = "https://w3id.org/sc41/schema/iso42010-common/0.1.0"
-relationship = "extends-schema"
-
-[approval]
-status = "registered"
-body = "IEC"
+entry_source = "sidecar"
+source_local = "schemas/meta/architecture-pattern.toml"

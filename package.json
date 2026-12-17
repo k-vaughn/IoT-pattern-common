@@ -7,6 +7,7 @@
     "registry:dev": "npm --prefix registry run dev",
     "registry:build": "npm --prefix registry run build",
     "registry:validate": "npm --prefix registry run validate",
-    "pages:install": "npm --prefix tools/pattern-pages install"
+    "pages:install": "npm --prefix tools/pattern-pages install",
+    "export:install": "npm --prefix tools/pattern-export install"
   }
 }

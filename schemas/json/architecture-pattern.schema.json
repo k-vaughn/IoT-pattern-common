@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/sc41/schema/architecture-pattern/json/0.1.0",
+  "title": "Architecture pattern (canonical JSON)",
+  "description": "Canonical JSON source of truth mirroring architecture-pattern.xsd. XML and ReqIF are derived projections.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["documentType", "identification", "status", "context", "content"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "documentType": {
+      "type": "string",
+      "const": "PatternDescription"
+    },
+    "identification": {
+      "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Identification"
+    },
+    "status": {
+      "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Status"
+    },
+    "context": {
+      "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Context"
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patternType", "description"],
+      "properties": {
+        "patternType": { "type": "string" },
+        "description": {
+          "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/MarkdownString"
+        },
+        "provisions": {
+          "type": "array",
+          "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Provision" }
+        },
+        "definitions": {
+          "type": "array",
+          "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Definition" }
+        },
+        "indirectLink": { "type": "string", "format": "uri" },
+        "viewpoints": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/ViewpointLink" }
+        },
+        "views": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/ViewLink" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["viewpoints"]
+          },
+          "then": {
+            "required": ["views"]
+          }
+        },
+        {
+          "not": {
+            "required": ["indirectLink", "viewpoints"]
+          }
+        }
+      ]
+    },
+    "stakeholders": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Stakeholder" }
+    },
+    "concerns": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Concern" }
+    },
+    "perspectives": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Perspective" }
+    },
+    "aspects": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Aspect" }
+    },
+    "correspondences": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/Correspondence" }
+    },
+    "architectureRationales": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/ArchitectureRationale" }
+    },
+    "knownInconsistencies": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/KnownIssue" }
+    },
+    "relatedPatterns": {
+      "type": "array",
+      "items": { "$ref": "https://w3id.org/sc41/schema/json/defs/0.1.0#/$defs/RelatedPattern" }
+    }
+  }
+}
